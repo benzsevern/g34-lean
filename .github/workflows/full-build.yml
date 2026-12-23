@@ -3,8 +3,12 @@ name: full build
 # then checks the axioms of the final statements. Only Mathlib and its dependencies are prebuilt.
 on:
   workflow_dispatch:
+    inputs:
+      resume_run: {description: Run id of a stopped full build of the same sources to continue from (optional), type: string, default: ''}
+      resume_stage: {description: Its last finished stage, type: number, default: 0}
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: full-build
   cancel-in-progress: false
@@ -13,7 +17,9 @@ jobs:
     uses: $/.github/workflows/build-stage.yml
     with:
       stage: 1
-      minutes: 20
+      minutes: ${{ inputs.resume_run != '' && 290 || 20 }}
+      prev: ${{ inputs.resume_run != '' && fromJSON(inputs.resume_stage) || 0 }}
+      prev_run: ${{ inputs.resume_run }}
   stage2:
     needs: stage1
     uses: $/.github/workflows/build-stage.yml
