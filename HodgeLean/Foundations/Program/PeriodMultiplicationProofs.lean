@@ -1,0 +1,4 @@
+module
+
+public import HodgeLean.Foundations.Program.PeriodMultiplicationProofsPart1
+public import HodgeLean.Foundations.Program.PeriodMultiplicationProofsPart2

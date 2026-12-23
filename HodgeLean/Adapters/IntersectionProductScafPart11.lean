@@ -1,0 +1,4 @@
+module
+
+public import HodgeLean.Adapters.IntersectionProductScafPart11Part1
+public import HodgeLean.Adapters.IntersectionProductScafPart11Part2

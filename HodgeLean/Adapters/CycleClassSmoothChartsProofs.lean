@@ -1,0 +1,6 @@
+module
+
+public import HodgeLean.Adapters.CycleClassSmoothChartsProofsPart1
+public import HodgeLean.Adapters.CycleClassSmoothChartsProofsPart2
+public import HodgeLean.Adapters.CycleClassSmoothChartsProofsPart3
+public import HodgeLean.Adapters.CycleClassSmoothChartsProofsPart4

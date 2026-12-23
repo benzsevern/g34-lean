@@ -1,0 +1,7 @@
+module
+
+public import HodgeLean.Foundations.Program.GriffithsTransversalityResiduesPart1
+public import HodgeLean.Foundations.Program.GriffithsTransversalityResiduesPart2
+public import HodgeLean.Foundations.Program.GriffithsTransversalityResiduesPart3
+public import HodgeLean.Foundations.Program.GriffithsTransversalityResiduesPart4
+public import HodgeLean.Foundations.Program.GriffithsTransversalityResiduesPart5

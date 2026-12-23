@@ -1,0 +1,4 @@
+module
+
+public import HodgeLean.Adapters.KleimanProductCoordinatePart1
+public import HodgeLean.Adapters.KleimanProductCoordinatePart2

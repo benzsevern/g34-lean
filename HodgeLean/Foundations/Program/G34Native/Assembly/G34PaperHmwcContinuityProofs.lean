@@ -1,0 +1,77 @@
+module
+
+public import HodgeLean.Foundations.Program.G34Native.Assembly.G34PaperHmwcContinuityDefs
+import HodgeLean.Foundations.Program.G34Native.Assembly.G34PaperHmwcPointedCoverMultiplicationProofs
+import HodgeLean.Foundations.Program.G34Native.Assembly.G34PaperHmwcContinuityClassifiedAffineFamilyProofs
+import HodgeLean.Foundations.Program.G34Native.Assembly.G34PaperHmwcContinuityProductOriginProofs
+import HodgeLean.Foundations.Program.G34Native.Assembly.G34PaperHmwcContinuityLevelCoordinatesProofs
+import HodgeLean.Foundations.Program.G34Native.Assembly.G34PaperHmwcContinuityPrescribedLevelCoordinatesProofs
+import HodgeLean.Foundations.Program.G34Native.Assembly.G34PaperHmwcContinuitySymmetricRestrictionsProofs
+import HodgeLean.Foundations.Program.G34Native.Assembly.G34PaperHmwcContinuityRestrictedNormalizedInversionsProofs
+import HodgeLean.Foundations.Program.G34Native.Assembly.G34PaperHmwcContinuityHalfPeriodKernelActionsProofs
+import HodgeLean.Foundations.Program.G34Native.Assembly.G34PaperHmwcContinuityContinuousMarkedHalfPeriodLiftsProofs
+import HodgeLean.Foundations.Program.G34Native.Assembly.G34PaperHmwcContinuityCubicInversionSignsProofs
+import HodgeLean.Foundations.Program.G34Native.Assembly.G34PaperHmwcContinuityFlatCubicSignsProofs
+import HodgeLean.Foundations.Program.G34Native.Assembly.G34PaperHmwcContinuityCubicChernPairingProofs
+import HodgeLean.Foundations.Program.G34Native.Assembly.G34PaperHmwcContinuityCubicAgreementProofs
+import HodgeLean.Foundations.Program.G34Native.Assembly.G34PaperHmwcB1AssemblyProofs
+
+/-! # HMWC continuity proofs
+
+The unit contracts are in the definitions module. Each filled unit applies its supplier from the
+unit Proofs modules; B1 applies the chart-step assembly. -/
+
+@[expose] public section
+
+namespace HodgeLean.Foundations.Program.G34Native.G34PaperHmwcContinuityProofs
+
+open HodgeLean.Foundations.Program.G34Native.G34PaperHmwcContinuity
+
+theorem pointedCover_multiplication_aux : PointedCoverMultiplication := by
+  exact G34PaperHmwcPointedCoverMultiplicationProofs.pointedCoverMultiplication
+
+theorem exists_classifiedAffineFamily_aux : ClassifiedAffineFamilies := by
+  exact G34PaperHmwcContinuity.ClassifiedAffineFamilyProofs.classifiedAffineFamilies
+
+theorem exists_normalizedMarkedProduct_aux : NormalizedMarkedProducts := by
+  exact G34PaperHmwcContinuity.ProductOpenChecks.normalizedMarkedProducts_of_originMonHom
+
+theorem levelCoordinates_isLocallyConstant_aux : LocallyConstantLevelCoordinates := by
+  exact G34PaperHmwcContinuityLevelCoordinatesProofs.levelCoordinates
+
+theorem prescribedLevelCoordinates_of_comparison_aux : PrescribedLevelCoordinates := by
+  exact PrescribedLevelCoordinatesProofs.prescribedLevelCoordinates
+
+theorem transportedChernPairing_isLocallyConstant_aux : FlatTransportedChernPairing := by
+  exact B1AssemblyProofs.transportedChernPairing_of_chartSteps
+
+theorem graphCubicLine_chernPairing_aux : CubicChernPairing := by
+  exact G34PaperHmwcContinuityCubicChernPairingProofs.graphCubicLine_chernPairing
+
+theorem exists_symmetricRestriction_aux : SymmetricRestrictions := by
+  exact G34PaperHmwcContinuitySymmetricRestrictionsProofs.exists_symmetricRestriction
+
+open G34PaperHmwcContinuityRestrictedNormalizedInversionsProofs in
+theorem normalizedInversion_of_symmetricRestriction_aux : RestrictedNormalizedInversions := by
+  exact normalizedInversion_of_symmetricRestriction
+
+theorem exists_halfPeriodKernelAction_aux : HalfPeriodKernelActions := by
+  exact G34PaperHmwcContinuityHalfPeriodKernelActionsProofs.halfPeriodKernelActions
+
+open G34PaperHmwcContinuityContinuousMarkedHalfPeriodLiftsProofs in
+theorem exists_markedHalfPeriodLifts_aux : ContinuousMarkedHalfPeriodLifts := by
+  exact exists_continuousMarkedHalfPeriodLifts
+
+theorem framedCubicAt_iff_chernPairing_and_signs_aux : CubicAgreementCriterion := by
+  exact G34PaperHmwcContinuityCubicAgreementProofs.framedCubicAt_iff_chernPairing_and_signs
+
+theorem graphCubicLine_normalizedInversion_aux : CubicNormalizedInversions := by
+  exact G34PaperHmwcContinuityCubicInversionSignsProofs.cubicInversionSigns.1
+
+theorem graphCubicLine_graphSignValues_aux : CubicGraphSignValues := by
+  exact G34PaperHmwcContinuityCubicInversionSignsProofs.cubicInversionSigns.2
+
+theorem graphCubicSigns_isLocallyConstant_aux : FlatCubicSigns := by
+  exact G34PaperHmwcContinuityFlatCubicSignsProofs.graphCubicSigns_isLocallyConstant
+
+end HodgeLean.Foundations.Program.G34Native.G34PaperHmwcContinuityProofs

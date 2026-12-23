@@ -1,0 +1,5 @@
+module
+
+public import HodgeLean.Adapters.CycleClassDivisorLocalProofsPart1
+public import HodgeLean.Adapters.CycleClassDivisorLocalProofsPart2
+public import HodgeLean.Adapters.CycleClassDivisorLocalProofsPart3

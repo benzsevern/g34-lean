@@ -1,0 +1,18 @@
+module
+
+public import HodgeLean.Adapters.IntersectionProductLocalAssemblyEulerTensor
+public import HodgeLean.Adapters.IntersectionProductLocalAssemblyHomologyFiltration
+public import HodgeLean.Adapters.IntersectionProductLocalAssemblyColumnSpectralObject
+public import HodgeLean.Adapters.IntersectionProductLocalAssemblyConeConnectingMaps
+public import HodgeLean.Adapters.IntersectionProductLocalAssemblyColumnIntervals
+public import HodgeLean.Adapters.IntersectionProductLocalAssemblyExtensionHomology
+public import HodgeLean.Adapters.IntersectionProductLocalAssemblyTensorEuler
+public import HodgeLean.Adapters.IntersectionProductLocalAssemblyTotalEulerAssociativity
+public import HodgeLean.Adapters.IntersectionProductLocalAssemblyLocalRestriction
+public import HodgeLean.Adapters.IntersectionProductLocalAssemblyFiniteAlgebraTor
+public import HodgeLean.Adapters.IntersectionProductLocalAssemblyAffineStalks
+public import HodgeLean.Adapters.IntersectionProductLocalAssemblyGlobalAssembly
+
+/-! # Global assembly for Serre's local intersection product
+
+Public re-export of the section modules; declaration names are preserved. -/

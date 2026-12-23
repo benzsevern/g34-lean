@@ -1,0 +1,4 @@
+module
+
+public import HodgeLean.Adapters.LefschetzOneOneAlgebraicAbelian8CurvatureProofsPart1
+public import HodgeLean.Adapters.LefschetzOneOneAlgebraicAbelian8CurvatureProofsPart2

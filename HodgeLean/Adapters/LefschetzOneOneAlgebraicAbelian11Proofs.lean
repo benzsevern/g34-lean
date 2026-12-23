@@ -1,0 +1,4 @@
+module
+
+public import HodgeLean.Adapters.LefschetzOneOneAlgebraicAbelian11ProofsPart1
+public import HodgeLean.Adapters.LefschetzOneOneAlgebraicAbelian11ProofsPart2

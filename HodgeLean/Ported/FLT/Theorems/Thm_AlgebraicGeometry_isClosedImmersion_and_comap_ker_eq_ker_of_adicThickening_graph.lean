@@ -1,0 +1,40 @@
+/-
+Ported from anthropics/fermats-last-theorem at commit 6e837e75, modified.
+Source: https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/Theorems/Thm_AlgebraicGeometry_isClosedImmersion_and_comap_ker_eq_ker_of_adicThickening_graph.lean
+Copyright 2026 Anthropic, PBC. Licensed under the Apache License, Version 2.0;
+see HodgeLean/Ported/FLT/LICENSE and HodgeLean/Ported/FLT/NOTICE.
+Modifications: converted to the Lean module system, module paths relocated under
+HodgeLean.Ported.FLT, and adapted to Lean v4.36.0 / Mathlib v4.36.0.
+-/
+
+module
+
+public import Mathlib
+public import HodgeLean.Ported.FLT.Definitions.Def_AlgebraicGeometry_AdicThickening
+public import HodgeLean.Ported.NYLL.SchemeTheory.ProjectiveSpace.Basic
+public import HodgeLean.Ported.FLT.P2M.Util
+public import HodgeLean.Ported.FLT.P2M.Sol.S_AlgebraicGeometry_isClosedImmersion_and_comap_ker_eq_ker_of_adicThickening_graph
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency.types false
+set_option synthInstance.maxHeartbeats 400000
+
+@[expose] public section
+
+universe u
+
+p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry~isPullback_adicThickening_pullback"
+
+attribute [local instance] MvPolynomial.gradedAlgebra
+
+theorem AlgebraicGeometry.isClosedImmersion_and_comap_ker_eq_ker_of_adicThickening_graph
+    {R : Type u} [CommRing R] (I : Ideal R) {X Y : Scheme.{u}}
+    (f : X ⟶ Spec (CommRingCat.of R)) (g : Y ⟶ Spec (CommRingCat.of R)) [IsSeparated g]
+    (φ : ∀ n : ℕ, adicThickening f I n ⟶ adicThickening g I n)
+    (hφ : ∀ n : ℕ, φ n ≫ adicThickeningToBase g I n = adicThickeningToBase f I n)
+    (hφt : ∀ n : ℕ, adicThickeningTransition f I n ≫ φ (n + 1) = φ n ≫ adicThickeningTransition g I n)
+    (γ : ∀ n : ℕ, adicThickening f I n ⟶ adicThickening (pullback.fst f g ≫ f) I n)
+    (hγ₁ : ∀ n : ℕ, γ n ≫ adicThickeningι (pullback.fst f g ≫ f) I n ≫ pullback.fst f g = adicThickeningι f I n)
+    (hγ₂ : ∀ n : ℕ, γ n ≫ adicThickeningι (pullback.fst f g ≫ f) I n ≫ pullback.snd f g = φ n ≫ adicThickeningι g I n) :
+    ∀ n : ℕ, IsClosedImmersion (γ n) ∧
+      ((γ (n + 1)).ker).comap (adicThickeningTransition (pullback.fst f g ≫ f) I n) = (γ n).ker := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_isClosedImmersion_and_comap_ker_eq_ker_of_adicThickening_graph.solution

@@ -1,0 +1,4 @@
+module
+
+public import HodgeLean.Foundations.AnalyticGermLyingOverProofsPart1
+public import HodgeLean.Foundations.AnalyticGermLyingOverProofsPart2

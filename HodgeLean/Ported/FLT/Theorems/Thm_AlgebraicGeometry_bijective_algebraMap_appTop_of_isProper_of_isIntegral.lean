@@ -1,0 +1,31 @@
+/-
+Ported from anthropics/fermats-last-theorem at commit 6e837e75, modified.
+Source: https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/Theorems/Thm_AlgebraicGeometry_bijective_algebraMap_appTop_of_isProper_of_isIntegral.lean
+Copyright 2026 Anthropic, PBC. Licensed under the Apache License, Version 2.0;
+see HodgeLean/Ported/FLT/LICENSE and HodgeLean/Ported/FLT/NOTICE.
+Modifications: converted to the Lean module system, module paths relocated under
+HodgeLean.Ported.FLT, and adapted to Lean v4.36.0 / Mathlib v4.36.0.
+-/
+
+module
+
+public import Mathlib
+public import HodgeLean.Ported.FLT.P2M.Util
+public import HodgeLean.Ported.FLT.P2M.Sol.S_AlgebraicGeometry_bijective_algebraMap_appTop_of_isProper_of_isIntegral
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency.types false
+set_option synthInstance.maxHeartbeats 400000
+
+@[expose] public section
+
+universe u
+
+open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Polynomial
+set_option synthInstance.maxHeartbeats 400000
+set_option maxHeartbeats 400000
+
+theorem AlgebraicGeometry.bijective_algebraMap_appTop_of_isProper_of_isIntegral
+    (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}}
+    (fX : X ⟶ Spec (CommRingCat.of k)) [IsProper fX] [IsIntegral X] :
+    Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop).hom := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_bijective_algebraMap_appTop_of_isProper_of_isIntegral.solution

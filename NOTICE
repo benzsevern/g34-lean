@@ -1,0 +1,59 @@
+g34-lean
+Copyright 2026 Benjamin Severn
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+Under Section 4(d) of that licence, this NOTICE file must be kept in any
+redistribution of this work or of a derivative work.
+
+Citation. If you use this repository, or code or statements derived from it,
+in a publication, software release or other public work, cite it as:
+
+  Benjamin Severn, g34-lean: a Lean 4 formalization of the G34 paper,
+  version 1.0, 2026. https://github.com/benzsevern/g34-lean
+  Contact: Benjamin Severn, benzsevern@gmail.com
+
+A machine-readable citation is in CITATION.cff.
+
+This product includes software from the following projects, each under the
+Apache License, Version 2.0. Licence files are kept in the ported directories or
+in licenses/<project>/:
+
+  - lean-CA (Bastiaan J. Braams), in HodgeLean/Ported/LeanCA
+  - TauCeti (the Tau Ceti contributors), in HodgeLean/Ported/TauCeti
+  - lean4-markman25-hodge-abelian-fourfolds, in HodgeLean/Port/Markman
+  - hironaka (Resolution), https://github.com/resolutionorg/hironaka at commit
+    044d89c9455859446fc5e986667319f910e15f4b, in HodgeLean/Ported/Hironaka
+  - NYLL (N. Yamaguchi), https://github.com/n-yamaguchi-0729/NYLL at commit
+    21896ca9a10770a5ae31421357b003e76d06c965, in HodgeLean/Ported/NYLL; its own
+    NOTICE file, HodgeLean/Ported/NYLL/NOTICE, lists further third-party notices and
+    is kept with it
+  - Weil (AxiomMath), https://github.com/AxiomMath/Weil at commit
+    27cdb2049be62ee2911429b47f54774078450e32, in HodgeLean/Ported/Stacks/Weil; see
+    licenses/Weil/LICENSE
+  - fermats-last-theorem (Anthropic, PBC), https://github.com/anthropics/fermats-last-theorem
+    at commit 6e837e75355538c7f80bab5b956861e86c4eacc2, in HodgeLean/Ported/FLT (modified);
+    its own NOTICE file, HodgeLean/Ported/FLT/NOTICE, and HodgeLean/Ported/FLT/ATTRIBUTION.md list further
+    third-party notices and are kept with it
+  - Stacks (AxiomMath), https://github.com/AxiomMath/Stacks at commit
+    c496df0d9beea9deaeabcea8492605f9a0a2313b, in HodgeLean/Ported/Stacks; Apache
+    License 2.0, see HodgeLean/Ported/Stacks/LICENSE
+  - GeneralizedJacobianVarieties,
+    https://github.com/n-yamaguchi-0729/GeneralizedJacobianVarieties at commit
+    98c61fdaefe49cdc87d8b3fb86fb9329a43b4999, adapted in the files whose headers name
+    it; its own NOTICE file, licenses/GeneralizedJacobianVarieties/NOTICE, lists
+    further third-party notices and is kept with it
+  - sphere-six-complex, https://github.com/deancureton/sphere-six-complex, in
+    HodgeLean/Foundations/Port, HodgeLean/RealDefs/Port and
+    HodgeLean/RealDefs/ComplexFundamentalClassParts; see the NOTICE file in each
+  - HodgeConjecture, https://github.com/Paul-Lez/HodgeConjecture at upstream commit
+    2ead713179628a3c738197d5996f51c8a9c886ac, in HodgeConjecture; see
+    HodgeConjecture/LICENSE and its own NOTICE file, licenses/HodgeConjecture/NOTICE
+
+Some files outside those directories also contain modified code from
+HodgeConjecture, fermats-last-theorem, Stacks, NYLL, hironaka,
+GeneralizedJacobianVarieties, Weil, lean4-markman25-hodge-abelian-fourfolds or
+Mathlib. Each such file names its source and commit in its header, with the
+upstream copyright line where the source has one.
+
+It depends on Mathlib and Mathlib's own dependencies, which are fetched separately
+at the commits pinned in lake-manifest.json.

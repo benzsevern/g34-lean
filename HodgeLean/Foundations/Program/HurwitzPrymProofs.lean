@@ -1,0 +1,4 @@
+module
+
+public import HodgeLean.Foundations.Program.HurwitzPrymProofsPart1
+public import HodgeLean.Foundations.Program.HurwitzPrymProofsPart2

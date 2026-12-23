@@ -1,0 +1,31 @@
+/-
+Ported from anthropics/fermats-last-theorem at commit 6e837e75, modified.
+Source: https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/Theorems/Thm_AlgebraicGeometry_Scheme_nonempty_orderedAffineCover_of_sup_eq_top.lean
+Copyright 2026 Anthropic, PBC. Licensed under the Apache License, Version 2.0;
+see HodgeLean/Ported/FLT/LICENSE and HodgeLean/Ported/FLT/NOTICE.
+Modifications: converted to the Lean module system, module paths relocated under
+HodgeLean.Ported.FLT, and adapted to Lean v4.36.0 / Mathlib v4.36.0.
+-/
+
+module
+
+public import Mathlib
+public import HodgeLean.Ported.NYLL.SchemeTheory.Cohomology.Cech.OrderedAffineCoverCech
+public import HodgeLean.Ported.FLT.Definitions.Def_AlgebraicGeometry_OModulePresheafOfModules
+public import HodgeLean.Ported.FLT.P2M.Util
+public import HodgeLean.Ported.FLT.P2M.Sol.S_AlgebraicGeometry_Scheme_nonempty_orderedAffineCover_of_sup_eq_top
+
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency.types false
+set_option synthInstance.maxHeartbeats 400000
+
+@[expose] public section
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.nonempty_orderedAffineCover_of_sup_eq_top
+    {X : Scheme.{u}} (U V : X.Opens) (hUV : U ⊔ V = ⊤)
+    (𝔛 : X.OrderedAffineCover) (𝔚 : ((U ⊓ V : X.Opens) : Scheme.{u}).OrderedAffineCover) :
+    Nonempty ((U : Scheme.{u}).OrderedAffineCover) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_nonempty_orderedAffineCover_of_sup_eq_top.solution

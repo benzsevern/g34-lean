@@ -1,0 +1,4 @@
+module
+
+public import HodgeLean.Foundations.AnalyticDivisorAlgebraic24ProofsPart1
+public import HodgeLean.Foundations.AnalyticDivisorAlgebraic24ProofsPart2

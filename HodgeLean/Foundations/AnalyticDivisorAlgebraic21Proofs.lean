@@ -1,0 +1,5 @@
+module
+
+public import HodgeLean.Foundations.AnalyticDivisorAlgebraic21ProofsPart1
+public import HodgeLean.Foundations.AnalyticDivisorAlgebraic21ProofsPart2
+public import HodgeLean.Foundations.AnalyticDivisorAlgebraic21ProofsPart3

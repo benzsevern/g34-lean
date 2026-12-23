@@ -1,0 +1,41 @@
+module
+
+public import HodgeLean.Foundations.Motives.CorrespondenceProperDominantTopTransport
+
+@[expose] public section
+
+/-! # Original top trace under proper dominant equal-dimensional maps
+-/
+noncomputable section
+open CategoryTheory AlgebraicGeometry AlgebraicGeometry.ComplexPoint TopologicalSpace
+open AlgebraicTopology.Singular HodgeLean.RealDefs HodgeLean.Adapters
+namespace HodgeLean.Foundations.Motives
+set_option maxHeartbeats 200000
+set_option backward.isDefEq.respectTransparency false
+
+/-- Proper dominant pullback multiplies the original top trace by the actual
+generic residue-field degree, without global finiteness or flatness.
+Source: Fulton, Intersection Theory, §§1.4 and 19.1; Hatcher, Proposition 2.30. -/
+theorem trace_homPullback_proper_dominant
+    (X Y : Over (Spec ↧ℂ))
+    [IsIntegral X.left] [Smooth X.hom] [IsProjective X.hom]
+    [IsIntegral Y.left] [Smooth Y.hom] [IsProjective Y.hom]
+    (n : ℕ)
+    (hX : dim X.left = n) (hY : dim Y.left = n)
+    (f : X ⟶ Y) [IsProper f.left]
+    (hgen : f.left (genericPoint X.left) = genericPoint Y.left) (b : HQ Y (2 * n)) :
+    trace X n (homPullback f (2 * n) b) =
+      (a1p_degree f.left (genericPoint X.left) : ℚ) * trace Y n b := by
+  letI : SmoothOfRelativeDimension n X.hom := by rw [← hX]; infer_instance
+  letI : SmoothOfRelativeDimension n Y.hom := by rw [← hY]; infer_instance
+  have hc : cupComparison X (2 * n) (homPullback f (2 * n) b) =
+      cohomologyMap ℚ (2 * n) (TopCat.ofHom (Point.continuousMap f))
+        (cupComparison Y (2 * n) b) := by
+    simp only [homPullback, LinearMap.comp_apply, LinearEquiv.coe_coe,
+      LinearEquiv.apply_symm_apply]
+  rw [← (canonicalTopCycle_spec X n hX).2, hc,
+    cohomologyEquivDualHomology_cohomologyMap,
+    canonicalTopCycle_pushforward_proper_dominant X Y n hX hY f hgen,
+    map_smul, smul_eq_mul, (canonicalTopCycle_spec Y n hY).2]
+
+end HodgeLean.Foundations.Motives

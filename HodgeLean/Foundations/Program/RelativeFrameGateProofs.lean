@@ -1,0 +1,4 @@
+module
+
+public import HodgeLean.Foundations.Program.RelativeFrameGateProofsPart1
+public import HodgeLean.Foundations.Program.RelativeFrameGateProofsPart2

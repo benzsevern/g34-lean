@@ -1,0 +1,79 @@
+name: full build
+# Compiles every HodgeLean and HodgeConjecture module from source on GitHub-hosted runners, in stages,
+# then checks the axioms of the final statements. Only Mathlib and its dependencies are prebuilt.
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: full-build
+  cancel-in-progress: false
+jobs:
+  stage1:
+    uses: $/.github/workflows/build-stage.yml
+    with:
+      stage: 1
+      minutes: 20
+  stage2:
+    needs: stage1
+    uses: $/.github/workflows/build-stage.yml
+    with:
+      stage: 2
+      minutes: 290
+      prev: 1
+      done: ${{ needs.stage1.outputs.done }}
+  stage3:
+    needs: stage2
+    uses: $/.github/workflows/build-stage.yml
+    with:
+      stage: 3
+      minutes: 290
+      prev: 2
+      done: ${{ needs.stage2.outputs.done }}
+  stage4:
+    needs: stage3
+    uses: $/.github/workflows/build-stage.yml
+    with:
+      stage: 4
+      minutes: 290
+      prev: 3
+      done: ${{ needs.stage3.outputs.done }}
+  stage5:
+    needs: stage4
+    uses: $/.github/workflows/build-stage.yml
+    with:
+      stage: 5
+      minutes: 290
+      prev: 4
+      done: ${{ needs.stage4.outputs.done }}
+  stage6:
+    needs: stage5
+    uses: $/.github/workflows/build-stage.yml
+    with:
+      stage: 6
+      minutes: 290
+      prev: 5
+      done: ${{ needs.stage5.outputs.done }}
+  stage7:
+    needs: stage6
+    uses: $/.github/workflows/build-stage.yml
+    with:
+      stage: 7
+      minutes: 290
+      prev: 6
+      done: ${{ needs.stage6.outputs.done }}
+  stage8:
+    needs: stage7
+    uses: $/.github/workflows/build-stage.yml
+    with:
+      stage: 8
+      minutes: 290
+      prev: 7
+      done: ${{ needs.stage7.outputs.done }}
+  complete:
+    needs: stage8
+    runs-on: ubuntu-24.04
+    steps:
+      - env:
+          DONE: ${{ needs.stage8.outputs.done }}
+        run: test "$DONE" = true

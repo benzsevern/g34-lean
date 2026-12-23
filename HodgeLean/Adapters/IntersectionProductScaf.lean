@@ -1,0 +1,15 @@
+module
+
+public import HodgeLean.Adapters.IntersectionProductScafPart01
+public import HodgeLean.Adapters.IntersectionProductScafPart02
+public import HodgeLean.Adapters.IntersectionProductScafPart03
+public import HodgeLean.Adapters.IntersectionProductScafPart04
+public import HodgeLean.Adapters.IntersectionProductScafPart05
+public import HodgeLean.Adapters.IntersectionProductScafPart06
+public import HodgeLean.Adapters.IntersectionProductScafPart07
+public import HodgeLean.Adapters.IntersectionProductScafPart08
+public import HodgeLean.Adapters.IntersectionProductScafPart09
+public import HodgeLean.Adapters.IntersectionProductScafPart10
+public import HodgeLean.Adapters.IntersectionProductScafPart11
+public import HodgeLean.Adapters.IntersectionProductScafPart12
+public import HodgeLean.Adapters.IntersectionProductScafPart13

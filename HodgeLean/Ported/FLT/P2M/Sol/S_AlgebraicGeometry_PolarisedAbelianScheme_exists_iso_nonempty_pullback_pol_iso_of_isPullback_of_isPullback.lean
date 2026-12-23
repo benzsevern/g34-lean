@@ -1,0 +1,71 @@
+/-
+Ported from anthropics/fermats-last-theorem at commit 6e837e75, modified.
+Source: https://github.com/anthropics/fermats-last-theorem/blob/6e837e75355538c7f80bab5b956861e86c4eacc2/P2M/Sol/S_AlgebraicGeometry_PolarisedAbelianScheme_exists_iso_nonempty_pullback_pol_iso_of_isPullback_of_isPullback.lean
+Copyright 2026 Anthropic, PBC. Licensed under the Apache License, Version 2.0;
+see HodgeLean/Ported/FLT/LICENSE and HodgeLean/Ported/FLT/NOTICE.
+Modifications: converted to the Lean module system, module paths relocated under
+HodgeLean.Ported.FLT, and adapted to Lean v4.36.0 / Mathlib v4.36.0.
+-/
+
+module
+
+public import HodgeLean.Ported.FLT.Definitions.Def_AlgebraicGeometry_PolarisedAbelianScheme
+public import HodgeLean.Ported.FLT.P2M.Util
+
+set_option backward.isDefEq.respectTransparency.types false
+set_option synthInstance.maxHeartbeats 400000
+
+namespace P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_iso_nonempty_pullback_pol_iso_of_isPullback_of_isPullback
+
+set_option autoImplicit false
+
+p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_iso_nonempty_pullback_pol_iso_of_isPullback_of_isPullback.AlgebraicGeometry NeronModelInfra GoodReductionJacobian"
+
+namespace AlgebraicGeometry
+p2m_export "AlgebraicGeometry" "Scheme.Modules.pullback Spec Spec.map Scheme Scheme.Modules.pullbackCongr Scheme.Modules Scheme.Modules.pullbackComp PolarisedAbelianScheme PolarisedAbelianScheme.IsPullback"
+namespace PolarisedAbelianScheme
+p2m_export "AlgebraicGeometry.PolarisedAbelianScheme" "Iso IsPullback L A P f pol"
+namespace H2Aux
+p2m_open "AlgebraicGeometry.PolarisedAbelianScheme AlgebraicGeometry"
+
+theorem exists_iso {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S')
+    {A B B' : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of S)) (fB : B ⟶ Spec (CommRingCat.of S'))
+    (fB' : B' ⟶ Spec (CommRingCat.of S')) (gA : B ⟶ A) (gA' : B' ⟶ A)
+    (hg : CategoryTheory.IsPullback gA fB f (Spec.map (CommRingCat.ofHom φ)))
+    (hg' : CategoryTheory.IsPullback gA' fB' f (Spec.map (CommRingCat.ofHom φ))) :
+    ∃ e : B ≅ B', e.hom ≫ gA' = gA ∧ e.hom ≫ fB' = fB :=
+  ⟨hg.isoIsPullback _ _ hg', CategoryTheory.IsPullback.isoIsPullback_hom_fst _ _ hg hg',
+    CategoryTheory.IsPullback.isoIsPullback_hom_snd _ _ hg hg'⟩
+
+end AlgebraicGeometry.PolarisedAbelianScheme.H2Aux
+
+public theorem solution
+    {g d n : ℕ} {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S')
+    (u : PolarisedAbelianScheme g d n S) (v v' : PolarisedAbelianScheme g d n S')
+    (h : PolarisedAbelianScheme.IsPullback φ u v) (h' : PolarisedAbelianScheme.IsPullback φ u v') :
+    ∃ (e : v.A ≅ v'.A) (he : e.hom ≫ v'.f = v.f),
+      (∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S')) (x y : SchemeHomOver t v.f),
+        (v.L.mul t x y).1 ≫ e.hom =
+          (v'.L.mul t ⟨x.1 ≫ e.hom, by rw [Category.assoc, he]; exact x.2⟩
+            ⟨y.1 ≫ e.hom, by rw [Category.assoc, he]; exact y.2⟩).1) ∧
+      (∀ i, (v.P i).1 ≫ e.hom = (v'.P i).1) ∧
+      Nonempty ((Scheme.Modules.pullback e.hom).obj v'.pol ≅ v.pol) := by
+  obtain ⟨gA, hg, hmul, hP, ⟨ι⟩⟩ := h
+  obtain ⟨gA', hg', hmul', hP', ⟨ι'⟩⟩ := h'
+  obtain ⟨e, hegA, hef⟩ := PolarisedAbelianScheme.H2Aux.exists_iso φ u.f v.f v'.f gA gA' hg hg'
+  refine ⟨e, hef, ?_, ?_, ⟨?_⟩⟩
+  · intro T t x y
+    apply hg'.hom_ext
+    · rw [Category.assoc, hegA, hmul, hmul']
+      congr 2
+      · exact Subtype.ext (by change x.1 ≫ gA = (x.1 ≫ e.hom) ≫ gA'; rw [Category.assoc, hegA])
+      · exact Subtype.ext (by change y.1 ≫ gA = (y.1 ≫ e.hom) ≫ gA'; rw [Category.assoc, hegA])
+    · conv_lhs => rw [Category.assoc, hef, (v.L.mul t x y).2]
+      exact ((v'.L.mul t _ _).2).symm
+  · intro i
+    apply hg'.hom_ext
+    · rw [Category.assoc, hegA, hP, hP']
+    · conv_lhs => rw [Category.assoc, hef, (v.P i).2]
+      exact ((v'.P i).2).symm
+  · exact (Scheme.Modules.pullback e.hom).mapIso ι'.symm ≪≫ (Scheme.Modules.pullbackComp e.hom gA').app u.pol ≪≫
+      (Scheme.Modules.pullbackCongr hegA).app u.pol ≪≫ ι

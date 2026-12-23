@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite it and the paper it formalizes."
+title: "g34-lean: a Lean 4 formalization of the G34 paper"
+version: "1.0-pre"
+license: Apache-2.0
+repository-code: "https://github.com/benzsevern/g34-lean"
+url: "https://github.com/benzsevern/g34-lean"
+authors:
+  - family-names: Severn
+    given-names: Benjamin
+    email: benzsevern@gmail.com
+references:
+  - type: article
+    title: "Weil classes on abelian sixfolds and eightfolds of Weil type for Q(√−3)"
+    version: "1.5"
+    authors:
+      - family-names: Severn
+        given-names: Benjamin
+        email: benzsevern@gmail.com
+    doi: "10.5281/zenodo.23567073"
+    url: "https://doi.org/10.5281/zenodo.23567073"

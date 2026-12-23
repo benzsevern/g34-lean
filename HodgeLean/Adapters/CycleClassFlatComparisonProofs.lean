@@ -1,0 +1,4 @@
+module
+
+public import HodgeLean.Adapters.CycleClassFlatComparisonProofsPart1
+public import HodgeLean.Adapters.CycleClassFlatComparisonProofsPart2

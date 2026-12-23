@@ -1,0 +1,4 @@
+module
+
+public import HodgeLean.Foundations.AnalyticGermRSAssemblyProofsPart4Part1
+public import HodgeLean.Foundations.AnalyticGermRSAssemblyProofsPart4Part2

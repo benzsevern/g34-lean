@@ -1,0 +1,4 @@
+module
+
+public import HodgeLean.Foundations.Program.PeriodDomainGeometryAstCurvPart1
+public import HodgeLean.Foundations.Program.PeriodDomainGeometryAstCurvPart2

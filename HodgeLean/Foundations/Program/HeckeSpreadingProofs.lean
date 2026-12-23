@@ -1,0 +1,4 @@
+module
+
+public import HodgeLean.Foundations.Program.HeckeSpreadingProofsPart1
+public import HodgeLean.Foundations.Program.HeckeSpreadingProofsPart2
