@@ -79,10 +79,18 @@ from one job to the next. It has not finished yet; the build time will be record
 
 ## Kernel replay
 
-`tools/ReplaySet.lean` re-checks constants in the Lean kernel, following `leanchecker`'s replay. Each run
-replays a listed set of modules on top of their compiled imports, and the runs together must cover every
-module of the closure, HodgeLean and HodgeConjecture included. Taken as given: Lean core, Mathlib and the
-other packages pinned in `lake-manifest.json`; the allowlist is at the top of the file.
+`tools/ReplaySet.lean` re-checks declarations in the Lean kernel, following `leanchecker`'s replay.
+`.github/workflows/replay.yml` runs it on the compiled files of a finished full build, in the shards listed in
+`tools/replay/shards.txt`.
+
+* Replayed: every declaration of every `HodgeLean`, `HodgeConjecture` and `Other` module.
+* Taken as given: Lean core, Mathlib and the other packages pinned in `lake-manifest.json` (the list is at the top
+  of `tools/ReplaySet.lean`), and, while one module is replayed, the compiled modules it imports. Those of this
+  repository are themselves replayed, in the same shard or another one.
+* Skipped, as in `leanchecker`: `unsafe` and `partial` definitions. Each one is named in the log with its reason.
+* `tools/replay/check_coverage.py` reads all logs and fails unless every module, and every declaration in it, is
+  accounted for exactly once, from the same build archive.
+* `tools/replay/control.sh` is the negative control: with one proof replaced, the kernel must refuse the set.
 
 The replay starts from the output of the full build. Its result will be recorded here.
 

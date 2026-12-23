@@ -1,0 +1,109 @@
+name: kernel replay
+# Replays every declaration of every HodgeLean, HodgeConjecture and Other module through the Lean kernel, from the
+# compiled files of a finished full build. Lean core, Mathlib and Mathlib's own dependencies are taken as given.
+# Fails if any shard fails or is missing, if the negative control passes, or if coverage has a gap.
+on:
+  workflow_dispatch:
+    inputs:
+      build_run: {description: Run id of the finished full build, type: string, required: true}
+permissions:
+  contents: read
+  actions: read # to download the compiled files of the build run
+concurrency:
+  group: replay
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    outputs:
+      artifact: ${{ steps.run.outputs.artifact }}
+      shards: ${{ steps.shards.outputs.shards }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false, fetch-depth: 0}
+      - name: Check the build run
+        id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD_RUN: ${{ inputs.build_run }}
+        run: tools/replay/check_build_run.sh "$BUILD_RUN"
+      - name: Shard numbers
+        id: shards
+        run: echo "shards=$(cut -d' ' -f1 tools/replay/shards.txt | sort -nu | jq -cs .)" >> "$GITHUB_OUTPUT"
+  control:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    outputs:
+      sha256: ${{ steps.setup.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.verify.outputs.artifact }}
+          run-id: ${{ inputs.build_run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/build
+      - name: Set up
+        id: setup
+        run: |
+          tools/replay/setup.sh "$RUNNER_TEMP/build/build.tar.zst"
+          echo "sha256=$(sed -n 's/^BUILD_SHA256=//p' "$GITHUB_ENV")" >> "$GITHUB_OUTPUT"
+      - name: Negative control
+        run: tools/replay/control.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: replay-control, path: replay-logs, retention-days: 90}
+  shard:
+    needs: [verify, control]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        n: ${{ fromJSON(needs.verify.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ${{ needs.verify.outputs.artifact }}
+          run-id: ${{ inputs.build_run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/build
+      - name: Set up
+        run: tools/replay/setup.sh "$RUNNER_TEMP/build/build.tar.zst"
+      - name: Replay
+        env:
+          N: ${{ matrix.n }}
+        run: tools/replay/run_shard.sh "$N"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: replay-log-${{ matrix.n }}
+          path: replay-logs
+          retention-days: 90
+  coverage:
+    needs: [verify, control, shard]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Every job passed
+        env:
+          RESULTS: ${{ needs.verify.result }} ${{ needs.control.result }} ${{ needs.shard.result }}
+        run: echo "$RESULTS"; test "$RESULTS" = 'success success success'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: always()
+        with: {persist-credentials: false}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        if: always()
+        with: {pattern: replay-log-*, path: logs, merge-multiple: true}
+      - name: Coverage
+        if: always()
+        env:
+          SHA: ${{ needs.control.outputs.sha256 }}
+        run: python3 tools/replay/check_coverage.py . logs "$SHA" coverage.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with: {name: replay-coverage, path: coverage.txt, retention-days: 90}
