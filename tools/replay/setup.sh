@@ -17,5 +17,5 @@ sha=$(sha256sum "$f" | cut -d' ' -f1)
 echo "BUILD_SHA256=$sha" >> "$GITHUB_ENV"
 # Only the compiled Lean files are needed: *.olean, *.olean.server, *.olean.private.
 scripts/unpack-build.sh "$f" --wildcards 'build/lib/lean/*.olean' 'build/lib/lean/*.olean.server' 'build/lib/lean/*.olean.private'
-scripts/add-swap.sh 20
+scripts/add-swap.sh 40
 echo "compiled modules: $(find .lake/build/lib/lean -name '*.olean' | wc -l), archive sha256 $sha"; df -h /
