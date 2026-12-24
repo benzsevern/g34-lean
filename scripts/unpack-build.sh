@@ -8,6 +8,8 @@ need=$(( size * 5 / 2 + 1024 ))
 echo "archive ${size} MB, free ${free} MB, needed ${need} MB"
 [ "$free" -ge "$need" ] || { echo "::error::not enough disk space to unpack: ${free} MB free, ${need} MB needed"; exit 1; }
 mkdir -p .lake
-tar --zstd -xf "$f" -C .lake "$@"
+# Lake writes a *.setup.json file before each compile and never reads it again. Together they are several times larger
+# than the compiled files.
+tar --zstd -xf "$f" -C .lake --exclude='*.setup.json' "$@"
 rm -f "$f"
 find .lake/build -name '*.olean' | wc -l; df -h /
