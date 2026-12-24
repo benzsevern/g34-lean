@@ -89,6 +89,7 @@ jobs:
             LEAN_NUM_THREADS=$1 CG=$cg setsid bash -c 'echo $$ | sudo tee "$CG/cgroup.procs" > /dev/null
               grep -q leanbuild /proc/self/cgroup || { echo "error: not in the memory-limited group"; exit 1; }
               exec lake build' >> build.log 2>&1 & pid=$!; threads=$1; since=$SECONDS; low=0; }
+          compiling() { sudo cat "$cg/cgroup.procs" | while read -r p; do cat "/proc/$p/comm" 2>/dev/null || true; done | grep -c '^lean$' || true; }
           stop() { kill -INT -- "-$pid" 2>/dev/null || true; sleep 5; echo 1 | sudo tee "$cg/cgroup.kill" > /dev/null; }
           # keep the log so far, fail on a real error in it, then restart with another number of modules at a time
           restart() { part=$((part + 1)); cp build.log "build-part$part.log"; stop; wait "$pid" || true
@@ -116,8 +117,10 @@ jobs:
             u=$(used)
             if [ $((tick++ % 60)) = 0 ]; then echo "$(date -u +%T) build uses ${u}G, $threads at a time, $(grep -oE '\[[0-9]+/[0-9]+\]' build.log | tail -1)"; fi
             if [ "$threads" -gt 1 ] && [ "$u" -ge 14 ]; then low=$((low + 1)); else low=0; fi
-            if [ "$low" -ge 2 ] && [ "$(kills)" = "$oom" ]; then echo "build uses ${u}G"; restart 1
-            elif [ "$threads" = 1 ] && [ $((SECONDS - since)) -ge 900 ] && [ "$u" -lt 5 ]; then restart 4; fi
+            # A restart discards what is being compiled. So never restart for memory while a single module is running, and
+            # go back to four at a time only after a module was finished; otherwise one long module is stopped forever.
+            if [ "$low" -ge 2 ] && [ "$(kills)" = "$oom" ] && [ "$(compiling)" -gt 1 ]; then echo "build uses ${u}G"; restart 1
+            elif [ "$threads" = 1 ] && [ $((SECONDS - since)) -ge 900 ] && [ "$u" -lt 5 ] && grep -q ' Built ' build.log; then restart 4; fi
             sleep 3
           done
           rc=0; wait "$pid" || rc=$?
