@@ -17,7 +17,7 @@ jobs:
     uses: $/.github/workflows/build-stage.yml
     with:
       stage: 1
-      minutes: ${{ inputs.resume_run != '' && 290 || 20 }}
+      minutes: ${{ inputs.resume_run != '' && 150 || 20 }}
       prev: ${{ inputs.resume_run != '' && fromJSON(inputs.resume_stage) || 0 }}
       prev_run: ${{ inputs.resume_run }}
   stage2:
@@ -25,7 +25,7 @@ jobs:
     uses: $/.github/workflows/build-stage.yml
     with:
       stage: 2
-      minutes: 290
+      minutes: 150
       prev: 1
       done: ${{ needs.stage1.outputs.done }}
   stage3:
@@ -33,7 +33,7 @@ jobs:
     uses: $/.github/workflows/build-stage.yml
     with:
       stage: 3
-      minutes: 290
+      minutes: 150
       prev: 2
       done: ${{ needs.stage2.outputs.done }}
   stage4:
@@ -41,7 +41,7 @@ jobs:
     uses: $/.github/workflows/build-stage.yml
     with:
       stage: 4
-      minutes: 290
+      minutes: 150
       prev: 3
       done: ${{ needs.stage3.outputs.done }}
   stage5:
@@ -49,7 +49,7 @@ jobs:
     uses: $/.github/workflows/build-stage.yml
     with:
       stage: 5
-      minutes: 290
+      minutes: 150
       prev: 4
       done: ${{ needs.stage4.outputs.done }}
   stage6:
@@ -57,7 +57,7 @@ jobs:
     uses: $/.github/workflows/build-stage.yml
     with:
       stage: 6
-      minutes: 290
+      minutes: 150
       prev: 5
       done: ${{ needs.stage5.outputs.done }}
   stage7:
@@ -65,7 +65,7 @@ jobs:
     uses: $/.github/workflows/build-stage.yml
     with:
       stage: 7
-      minutes: 290
+      minutes: 150
       prev: 6
       done: ${{ needs.stage6.outputs.done }}
   stage8:
@@ -73,7 +73,7 @@ jobs:
     uses: $/.github/workflows/build-stage.yml
     with:
       stage: 8
-      minutes: 290
+      minutes: 150
       prev: 7
       done: ${{ needs.stage7.outputs.done }}
   complete:

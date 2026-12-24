@@ -78,39 +78,57 @@ jobs:
         id: build
         run: |
           # At the deadline, look for errors first, then stop: files cut off mid-compile are not failures.
-          # Some modules need more memory than half the runner. When memory runs low, stop, compile one module at a
-          # time for a while, then go back to four at a time. Finished modules are kept.
+          # The compiler runs in its own memory-limited control group, so that it can never starve the runner. Some
+          # modules need more memory than half the runner. When the group runs low, stop, compile one module at a time
+          # for a while, then go back to four at a time. Finished modules are kept.
+          cg=/sys/fs/cgroup/leanbuild
+          sudo mkdir -p "$cg"
+          echo 12G | sudo tee "$cg/memory.max" > /dev/null
+          echo 18G | sudo tee "$cg/memory.swap.max" > /dev/null
+          [ "$(cat "$cg/memory.max")" = $((12 * 1073741824)) ] || { echo "memory limit not set"; exit 1; }
           : > build.log; part=0
           errors() { grep -E -A20 '^error|^✖' "$1" | head -100 | grep .; }
+          kills() { awk '$1=="oom_kill"{print $2}' "$cg/memory.events"; }
+          used() { echo $(( ($(awk '$1=="anon"{print $2}' "$cg/memory.stat") + $(cat "$cg/memory.swap.current")) / 1073741824 )); }
           start() { echo "== lake build, $1 at a time, $(date -u +%T)" | tee -a build.log
-            LEAN_NUM_THREADS=$1 setsid lake build >> build.log 2>&1 & pid=$!; threads=$1; since=$SECONDS; low=0; }
-          stop() { kill -INT -- "-$pid" 2>/dev/null || true; sleep 15; kill -KILL -- "-$pid" 2>/dev/null || true; }
-          kb() { awk -v k="$1:" '$1==k{print $2}' /proc/meminfo; }
+            oom=$(kills)
+            LEAN_NUM_THREADS=$1 CG=$cg setsid bash -c 'echo $$ | sudo tee "$CG/cgroup.procs" > /dev/null
+              grep -q leanbuild /proc/self/cgroup || { echo "error: not in the memory-limited group"; exit 1; }
+              exec lake build' >> build.log 2>&1 & pid=$!; threads=$1; since=$SECONDS; low=0; }
+          stop() { kill -INT -- "-$pid" 2>/dev/null || true; sleep 5; echo 1 | sudo tee "$cg/cgroup.kill" > /dev/null; }
           # keep the log so far, fail on a real error in it, then restart with another number of modules at a time
           restart() { part=$((part + 1)); cp build.log "build-part$part.log"; stop; wait "$pid" || true
             if errors "build-part$part.log"; then exit 1; fi
             : > build.log; start "$1"; }
           end=$((SECONDS + MINUTES * 60)); stopped=false; tick=0
           start 4
-          while kill -0 "$pid" 2>/dev/null; do
+          while true; do
+            if ! kill -0 "$pid" 2>/dev/null; then
+              # A module killed by the memory limit while others ran is not a failure: compile it alone.
+              if [ "$threads" -gt 1 ] && [ "$(kills)" -gt "$oom" ]; then
+                echo "a module hit the memory limit"; wait "$pid" || true
+                part=$((part + 1)); mv build.log "build-part$part.log"; : > build.log; start 1; continue
+              fi
+              break
+            fi
             if [ "$SECONDS" -ge "$end" ]; then
               stopped=true
               cp build.log at-deadline.log
               stop
               break
             fi
-            left=$(( ($(kb MemAvailable) + $(kb SwapFree)) / 1048576 ))
-            if [ $((tick++ % 30)) = 0 ]; then echo "$(date -u +%T) memory+swap left ${left}G, $threads at a time, $(grep -oE '\[[0-9]+/[0-9]+\]' build.log | tail -1)"; fi
-            if [ "$threads" -gt 1 ] && [ "$left" -lt 16 ]; then low=$((low + 1)); else low=0; fi
-            if [ "$low" -ge 2 ]; then echo "memory low (${left}G left)"; restart 1
-            elif [ "$threads" = 1 ] && [ $((SECONDS - since)) -ge 2400 ] && [ "$left" -gt 28 ]; then restart 4; fi
-            sleep 5
+            u=$(used)
+            if [ $((tick++ % 60)) = 0 ]; then echo "$(date -u +%T) build uses ${u}G, $threads at a time, $(grep -oE '\[[0-9]+/[0-9]+\]' build.log | tail -1)"; fi
+            if [ "$threads" -gt 1 ] && [ "$u" -ge 14 ]; then low=$((low + 1)); else low=0; fi
+            if [ "$low" -ge 2 ] && [ "$(kills)" = "$oom" ]; then echo "build uses ${u}G"; restart 1
+            elif [ "$threads" = 1 ] && [ $((SECONDS - since)) -ge 900 ] && [ "$u" -lt 5 ]; then restart 4; fi
+            sleep 3
           done
           rc=0; wait "$pid" || rc=$?
           grep -oE '\[[0-9]+/[0-9]+\]' build.log | tail -1 || true
           echo "compiled: $(find .lake/build -name '*.olean' | wc -l)"; free -g; df -h /
           if [ "$stopped" = true ]; then
-            if errors at-deadline.log; then exit 1; fi
+            if [ "$(kills)" = "$oom" ] && errors at-deadline.log; then exit 1; fi
             echo done=false >> "$GITHUB_OUTPUT"
           elif [ "$rc" = 0 ]; then echo done=true >> "$GITHUB_OUTPUT"
           else grep -E -A20 '^error|^✖' build.log | tail -100; tail -20 build.log; exit "$rc"; fi
