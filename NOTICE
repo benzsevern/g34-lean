@@ -18,36 +18,49 @@ This product includes software from the following projects, each under the
 Apache License, Version 2.0. Licence files are kept in the ported directories or
 in licenses/<project>/:
 
-  - lean-CA (Bastiaan J. Braams), in HodgeLean/Ported/LeanCA
-  - TauCeti (the Tau Ceti contributors), in HodgeLean/Ported/TauCeti
-  - lean4-markman25-hodge-abelian-fourfolds, in HodgeLean/Port/Markman
+  - lean-CA (Bastiaan J. Braams), https://github.com/bjbraams/lean-CA at commit
+    8849a8e8871a4d947c0f71916fbed1f50cb33cd1, in HodgeLean/Ported/LeanCA (modified)
+  - TauCeti (the Tau Ceti contributors), https://github.com/TauCetiProject/TauCeti at commit
+    5cdecf40e99d5a5ad0833afff31f5b007d68a149, in HodgeLean/Ported/TauCeti (modified)
+  - lean4-markman25-hodge-abelian-fourfolds,
+    https://github.com/vltanh/lean4-markman25-hodge-abelian-fourfolds at commit
+    69fb0420b553a5ea7dbad45ebfa6b491428a8ca2, in HodgeLean/Port/Markman (modified);
+    see the NOTICE file there
   - hironaka (Resolution), https://github.com/resolutionorg/hironaka at commit
-    044d89c9455859446fc5e986667319f910e15f4b, in HodgeLean/Ported/Hironaka
+    044d89c9455859446fc5e986667319f910e15f4b, in HodgeLean/Ported/Hironaka (modified)
   - NYLL (N. Yamaguchi), https://github.com/n-yamaguchi-0729/NYLL at commit
-    21896ca9a10770a5ae31421357b003e76d06c965, in HodgeLean/Ported/NYLL; its own
-    NOTICE file, HodgeLean/Ported/NYLL/NOTICE, lists further third-party notices and
-    is kept with it
+    21896ca9a10770a5ae31421357b003e76d06c965, in HodgeLean/Ported/NYLL (modified);
+    its own NOTICE file, HodgeLean/Ported/NYLL/NOTICE, lists further third-party notices
+    and is kept with it
   - Weil (AxiomMath), https://github.com/AxiomMath/Weil at commit
-    27cdb2049be62ee2911429b47f54774078450e32, in HodgeLean/Ported/Stacks/Weil; see
-    licenses/Weil/LICENSE
+    27cdb2049be62ee2911429b47f54774078450e32, in HodgeLean/Ported/Stacks/Weil
+    (modified); see licenses/Weil/LICENSE
   - fermats-last-theorem (Anthropic, PBC), https://github.com/anthropics/fermats-last-theorem
     at commit 6e837e75355538c7f80bab5b956861e86c4eacc2, in HodgeLean/Ported/FLT (modified);
     its own NOTICE file, HodgeLean/Ported/FLT/NOTICE, and HodgeLean/Ported/FLT/ATTRIBUTION.md list further
-    third-party notices and are kept with it
+    third-party notices and are kept with it.
+    Code from the same project also came in through NYLL, in HodgeLean/Ported/NYLL,
+    HodgeLean/Foundations/Library/Hilbert/Ported and HodgeLean/Foundations/Library/BaseChange.
+    The headers of those files name commit
+    aa2d8b34692b16c70f699536de0d8e75b9a3e9ef, with which the code was compared
   - Stacks (AxiomMath), https://github.com/AxiomMath/Stacks at commit
-    c496df0d9beea9deaeabcea8492605f9a0a2313b, in HodgeLean/Ported/Stacks; Apache
-    License 2.0, see HodgeLean/Ported/Stacks/LICENSE
+    c496df0d9beea9deaeabcea8492605f9a0a2313b, in HodgeLean/Ported/Stacks
+    (modified); Apache License 2.0, see HodgeLean/Ported/Stacks/LICENSE
   - GeneralizedJacobianVarieties,
     https://github.com/n-yamaguchi-0729/GeneralizedJacobianVarieties at commit
     98c61fdaefe49cdc87d8b3fb86fb9329a43b4999, adapted in the files whose headers name
     it; its own NOTICE file, licenses/GeneralizedJacobianVarieties/NOTICE, lists
     further third-party notices and is kept with it
   - sphere-six-complex, https://github.com/deancureton/sphere-six-complex, in
-    HodgeLean/Foundations/Port, HodgeLean/RealDefs/Port and
-    HodgeLean/RealDefs/ComplexFundamentalClassParts; see the NOTICE file in each
+    HodgeLean/Foundations/Port, HodgeLean/Foundations/ComplexSheafSingularParts,
+    HodgeLean/RealDefs/Port and HodgeLean/RealDefs/ComplexFundamentalClassParts. The NOTICE
+    file in each is that of HodgeConjecture. It names pull requests #49 and #103 of
+    sphere-six-complex, and no commit
   - HodgeConjecture, https://github.com/Paul-Lez/HodgeConjecture at upstream commit
-    2ead713179628a3c738197d5996f51c8a9c886ac, in HodgeConjecture; see
-    HodgeConjecture/LICENSE and its own NOTICE file, licenses/HodgeConjecture/NOTICE
+    2ead713179628a3c738197d5996f51c8a9c886ac, in HodgeConjecture and Other (modified:
+    33 files were changed and one was added, to build with Lean v4.36.0;
+    licenses/HodgeConjecture/CHANGES.txt lists them). See HodgeConjecture/LICENSE and its
+    own NOTICE file, licenses/HodgeConjecture/NOTICE
 
 Some files outside those directories also contain modified code from
 HodgeConjecture, fermats-last-theorem, Stacks, NYLL, hironaka,
