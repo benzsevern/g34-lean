@@ -4,8 +4,8 @@ Contact: Benjamin Severn, benzsevern@gmail.com
 
 **Status: pre-release.** The full build from source and the axiom check at its end have finished, on GitHub Actions in
 this repository, over several runs of which each continued the one before (the last is run 51622867116,
-24 December 2026). A second pass of the compiled files through the same Lean kernel (replay) has not finished.
-Version 1.0 will be tagged and archived after it passes.
+24 December 2026). A second pass of the compiled files through the same Lean kernel (replay) finished on
+25 December 2026 (run 51814936103); its result is under "Kernel replay". Version 1.0 has not been tagged yet.
 
 This repository contains a Lean 4 formalization of the main results of
 
@@ -20,7 +20,7 @@ It is a self-contained snapshot, cut from commit `81d95349f1` of the author's de
 contains exactly the import closure of the final statements (22,174 modules under `HodgeLean/`), the
 pinned dependencies, and the build and replay tooling. Comments were edited for this release, to remove
 references to internal working notes; the code outside comments is the same as at that commit. The build
-and the kernel replay below are being run on the files published here.
+and the kernel replay below were run on the files published here.
 
 ## The final statements
 
@@ -76,7 +76,7 @@ HodgeConjecture module is compiled locally), runs `lake build`, and prints the a
 The largest modules need about 17 GB of memory to compile.
 
 `.github/workflows/full-build.yml` does the same on GitHub-hosted runners, in stages that pass the compiled files
-from one job to the next. It finished on 24 December 2026 (run 51622867116); the build time will be recorded here.
+from one job to the next. It finished on 24 December 2026 (run 51622867116).
 
 ## Kernel replay
 
@@ -111,7 +111,18 @@ deliberate forgery of the compiled files.
 
 The replay starts from the output of the full build.
 
-**Result: [TO BE FILLED IN after the run: date, run number, modules, constants, passed over, sha256 of the build archive]**
+**Result: passed on 25 December 2026** (run 51814936103, commit `57fd3cbcd4`, 107 shards). The coverage step accounts for
+all 22,445 modules. 262,711 constants were sent to the kernel again and accepted, 226 were passed over as described above,
+and there were no duplicates. Together these are the 262,937 constants that the scan counts. The build archive has sha256
+`b073ac7ba1288a4b53e250fd7aab7007146fd29a0459da5304f5069aff30ae5c`.
+
+Shard 107 was run twice. In the first attempt GitHub lost contact with the runner of that shard, no log was written, and the
+coverage step refused the run because that log was missing. The failed jobs were then re-run once, at the same commit, on
+the same build archive and with the same list of shards. This repeated shard 107 and the coverage step only; the
+logs of the other 106 shards are those of the first attempt.
+
+The longest shard took 79 minutes. The highest memory use of one shard, without file cache, was 13,016 MB, and the highest swap
+use was 10,919 MB. No shard ran out of memory.
 
 ## Licence
 
