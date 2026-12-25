@@ -2,9 +2,10 @@
 
 Contact: Benjamin Severn, benzsevern@gmail.com
 
-**Status: pre-release.** The full build from source, the axiom check and the independent kernel replay of these
-files are being run in public, on GitHub Actions in this repository, and have not finished. Version 1.0 will be
-tagged and archived after all three pass.
+**Status: pre-release.** The full build from source and the axiom check at its end have finished, on GitHub Actions in
+this repository, over several runs of which each continued the one before (the last is run 51622867116,
+24 December 2026). A second pass of the compiled files through the same Lean kernel (replay) has not finished.
+Version 1.0 will be tagged and archived after it passes.
 
 This repository contains a Lean 4 formalization of the main results of
 
@@ -34,8 +35,8 @@ Files are under `HodgeLean/Papers/G34/`; names are relative to the namespace `Ho
 | Corollary on abelian sixfolds of type III (`cor:typeIII`) | `g34_cor_typeIII` | `TypeIIICorollary.lean` |
 | A type III sixfold with the generic Hodge group exists (not a numbered statement of the paper) | `typeIII_generic_member_exists` | `TypeIIIGenericMember.lean` |
 
-Each statement is expected to depend only on the three standard axioms `propext`, `Classical.choice` and
-`Quot.sound`; `scripts/check-axioms.sh` checks this at the end of the build, which has not finished yet. The closure declares no axioms, uses
+Each statement depends only on the three standard axioms `propext`, `Classical.choice` and
+`Quot.sound`; `scripts/check-axioms.sh` checked this at the end of the build. The closure declares no axioms, uses
 neither the `sorry` nor the `admit` tactic, and does not use `native_decide`, `implemented_by` or `extern`.
 (The English word "admit" occurs in comments.)
 
@@ -75,24 +76,42 @@ HodgeConjecture module is compiled locally), runs `lake build`, and prints the a
 The largest modules need about 17 GB of memory to compile.
 
 `.github/workflows/full-build.yml` does the same on GitHub-hosted runners, in stages that pass the compiled files
-from one job to the next. It has not finished yet; the build time will be recorded here.
+from one job to the next. It finished on 24 December 2026 (run 51622867116); the build time will be recorded here.
 
 ## Kernel replay
 
-`tools/ReplaySet.lean` re-checks declarations in the Lean kernel, following `leanchecker`'s replay.
+`tools/ReplayView.lean` sends declarations to the Lean kernel again, following `leanchecker`'s replay.
 `.github/workflows/replay.yml` runs it on the compiled files of a finished full build, in the shards listed in
 `tools/replay/shards.txt`.
 
-* Replayed: every declaration of every `HodgeLean`, `HodgeConjecture` and `Other` module.
-* Taken as given: Lean core, Mathlib and the other packages pinned in `lake-manifest.json` (the list is at the top
-  of `tools/ReplaySet.lean`), and, while one module is replayed, the compiled modules it imports. Those of this
-  repository are themselves replayed, in the same shard or another one.
-* Skipped, as in `leanchecker`: `unsafe` and `partial` definitions. Each one is named in the log with its reason.
+* Sent to the kernel again: the constants of every `HodgeLean`, `HodgeConjecture` and `Other` module, except those passed
+  over. Constructors and recursors are not sent on their own: the kernel makes them from the type, and the tool compares.
+  Each module is checked against its imports as the build saw them: a proof, or a definition body, that an import
+  does not export is not visible.
+* Passed over, as in `leanchecker`: `partial` and `unsafe` definitions. In this build they are 226 helper definitions
+  that Lean makes for running code, to which no theorem refers. Each one is named in the log with its reason.
+* Not passed over: a further copy of a theorem that is already present under the same name and type. It is sent to the
+  kernel on its own, under a temporary name, and counted as a duplicate.
+* A separate comparison in every shard confirms that what a module sees of its imports agrees with the full compiled files
+  of those imports. The imports from this repository are themselves replayed, in the same shard or another one.
+* Trusted: Lean core, Mathlib and the other packages pinned in `lake-manifest.json` (the list is at the top of
+  `tools/ReplayView.lean`), and the Lean kernel itself, which is the one of the build.
+* `tools/ScanBuild.lean` reads the compiled files without the kernel. It fails if a declaration uses an axiom other than
+  `propext`, `Classical.choice` and `Quot.sound`, and it counts the declarations of each module.
 * `tools/replay/check_coverage.py` reads all logs and fails unless every module, and every declaration in it, is
-  accounted for exactly once, from the same build archive.
-* `tools/replay/control.sh` is the negative control: with one proof replaced, the kernel must refuse the set.
+  accounted for exactly once, from the same build archive, in agreement with that count.
+* `tools/replay/controls.py` and `tools/replay/control_release.sh` are the negative controls: small builds that hold a
+  false theorem, damaged files, altered logs, and altered proofs in the release build. They run before any shard, and the
+  run fails if one of them is accepted.
+* A run with a list of shards is a pilot. It ends with `COVERAGE-INCOMPLETE` and is red on purpose: one of its jobs fails
+  by plan, to show that the coverage step then refuses the run. Its logs are not counted in the full run.
 
-The replay starts from the output of the full build. Its result will be recorded here.
+This is a second pass through the same kernel over a build that we made ourselves. It does not protect against every
+deliberate forgery of the compiled files.
+
+The replay starts from the output of the full build.
+
+**Result: [TO BE FILLED IN after the run: date, run number, modules, constants, passed over, sha256 of the build archive]**
 
 ## Licence
 
