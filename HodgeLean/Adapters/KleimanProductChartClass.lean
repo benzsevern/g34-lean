@@ -1,4 +1,4 @@
-module
+/- CONTAINS MODIFIED CODE FOR g34-lean (2026), changed by Benjamin Severn. Source: https://github.com/Paul-Lez/HodgeConjecture at commit 2ead713179628a3c738197d5996f51c8a9c886ac; file HodgeConjecture/Lemmas/AlgebraicTopology/LocalHomology/NormalProjectionOverlap.lean; part of the proof of chartNormalProjectionCoclass_eq_on_flattenedNeighborhood, adapted from a second chart to a normal map. Original header: Copyright 2026 The Formal Conjectures Authors. Released under Apache 2.0 license as described in the file LICENSE. -/ module
 
 public import HodgeLean.Adapters.KleimanProductCharts
 public import HodgeLean.Adapters.CycleClassSmoothChartsProofs

@@ -1,4 +1,4 @@
-module
+/- CONTAINS MODIFIED CODE FOR g34-lean (2026), changed by Benjamin Severn. Source: https://github.com/leanprover-community/mathlib4 at commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842; file Mathlib/RingTheory/Smooth/Fiber.lean; the first part of the proof of IsSmoothAt.of_formallySmooth_fiber, adapted from smooth to étale algebras. Original header: Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Authors: Andrew Yang. -/ module
 
 public import HodgeLean.Foundations.Program.SchoenTowerEtaleLocalCriterion
 

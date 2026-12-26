@@ -1,4 +1,4 @@
-module
+/- CONTAINS MODIFIED CODE FOR g34-lean (2026), changed by Benjamin Severn. Source: https://github.com/AxiomMath/Weil at commit 27cdb2049be62ee2911429b47f54774078450e32; file Weil/Topology/Sheaves/Cohomology/ProperBaseChangeAbelian.lean; a step of sheafHAddEquivPushforwardOfDiscreteFibers, made a theorem of its own for finite fibres. The original has no header; its licence is the Apache License, Version 2.0. -/ module
 -- shake: keep-all
 
 public import HodgeLean.Ported.Stacks.Weil.Topology.Sheaves.Cohomology.ProperBaseChangeAbelian

@@ -1,4 +1,4 @@
-module
+/- CONTAINS MODIFIED CODE FOR g34-lean (2026), changed by Benjamin Severn. Source: https://github.com/resolutionorg/hironaka at commit 044d89c9455859446fc5e986667319f910e15f4b; file Hironaka/Algebra/RegularSmooth/QuotientRegular.lean; the first part of the proof of quotient_span_range_of_linearIndependent, adapted to another statement. Original header: Copyright (c) 2026 Resolution. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Authors: Chris Elliott (Resolution): formalization performed by Claude Fable 5.1. -/ module
 
 public import HodgeLean.Ported.Hironaka.Algebra.RegularSmooth.QuotientRegular
 public import HodgeLean.Ported.Hironaka.Algebra.Local.Defs

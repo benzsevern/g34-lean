@@ -1,4 +1,4 @@
-module
+/- CONTAINS MODIFIED CODE FOR g34-lean (2026), changed by Benjamin Severn. Source: https://github.com/Paul-Lez/HodgeConjecture at commit 2ead713179628a3c738197d5996f51c8a9c886ac; file Other/AlgebraicTopology/Singular/MayerVietoris.lean; the exact sequence of singular chains, adapted from the rational numbers to any commutative ring. Original header: Copyright 2026 The Formal Conjectures Authors. Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at https://www.apache.org/licenses/LICENSE-2.0. -/ module
 
 public import HodgeLean.Foundations.Port.AlgebraicTopology.Singular.MayerVietoris
 public import HodgeLean.Foundations.Port.AlgebraicTopology.Singular.CoefficientExcision

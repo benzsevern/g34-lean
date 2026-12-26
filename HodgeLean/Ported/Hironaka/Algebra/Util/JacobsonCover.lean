@@ -1,4 +1,4 @@
-/-
+/- MODIFIED FOR g34-lean (2026) by Benjamin Severn. Original: https://github.com/resolutionorg/hironaka at commit 044d89c9455859446fc5e986667319f910e15f4b; code changed, axiom checks added.
 Ported from https://github.com/resolutionorg/hironaka
 at commit 044d89c9455859446fc5e986667319f910e15f4b.
 Licensed under Apache-2.0; see LICENSE.

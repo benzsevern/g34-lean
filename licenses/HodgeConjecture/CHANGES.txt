@@ -4,9 +4,9 @@ Changes to HodgeConjecture in this repository
 The folders HodgeConjecture/ and Other/ come from https://github.com/Paul-Lez/HodgeConjecture
 at commit 2ead713179628a3c738197d5996f51c8a9c886ac, which is written for Lean v4.35.0-rc4.
 Here they are built with Lean v4.36.0 and Mathlib v4.36.0. For this, 33 files were changed
-and one file was added. The files themselves carry no remark about the change; this list
-stands for it. All other files of the two folders are those of the upstream commit. Upstream
-files that the statements of this repository do not need were left out.
+and one file was added. Each of these files says so in its first line. All other files of the
+two folders are those of the upstream commit. Upstream files that the statements of this
+repository do not need were left out.
 
 M = changed, A = added.
 

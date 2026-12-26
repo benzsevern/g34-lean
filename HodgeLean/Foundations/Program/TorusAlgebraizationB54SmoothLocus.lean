@@ -1,4 +1,4 @@
-module
+/- CONTAINS MODIFIED CODE FOR g34-lean (2026), changed by Benjamin Severn. Source: https://github.com/leanprover-community/mathlib4 at commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842; file Mathlib/AlgebraicGeometry/Group/Smooth.lean; the proof of smooth_of_grpObj_of_isAlgClosed, adapted from group schemes to schemes with a transitive set of isomorphisms. Original header: Copyright (c) 2026 Andrew Yang. All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Authors: Andrew Yang. -/ module
 
 public import Mathlib.AlgebraicGeometry.Group.Smooth
 public import Mathlib.Analysis.Complex.Polynomial.Basic

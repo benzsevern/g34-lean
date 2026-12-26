@@ -1,4 +1,4 @@
-/-
+/- MODIFIED FOR g34-lean (2026) by Benjamin Severn. Original: https://github.com/n-yamaguchi-0729/NYLL at commit 21896ca9a10770a5ae31421357b003e76d06c965; imports renamed, axiom check added.
 Anthropic FLT upstream notice: Copyright 2026 Anthropic, PBC.
 Released under Apache 2.0 license as described in the file LICENSE.
 Adapted Anthropic FLT source (pinned comparison revision):

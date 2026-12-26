@@ -1,5 +1,5 @@
 /-
-Licensed under Apache-2.0; see HodgeLean/Ported/Weil/LICENSE.
+Licensed under Apache-2.0; see the file licenses/Weil/LICENSE
 Source: https://github.com/AxiomMath/Weil, commit 27cdb2049be62ee2911429b47f54774078450e32, file Weil/Topology/Sheaves/Cohomology/HomotopyInvariance.lean.
 Modified: module path moved under HodgeLean.Ported.Stacks; edit W2 of docs/notes/g34-assembly/g34-f1-port-plan.md §5.
 -/

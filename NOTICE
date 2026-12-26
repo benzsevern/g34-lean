@@ -27,7 +27,8 @@ in licenses/<project>/:
     69fb0420b553a5ea7dbad45ebfa6b491428a8ca2, in HodgeLean/Port/Markman (modified);
     see the NOTICE file there
   - hironaka (Resolution), https://github.com/resolutionorg/hironaka at commit
-    044d89c9455859446fc5e986667319f910e15f4b, in HodgeLean/Ported/Hironaka (modified)
+    044d89c9455859446fc5e986667319f910e15f4b, in HodgeLean/Ported/Hironaka (modified;
+    each file says so in its first line)
   - NYLL (N. Yamaguchi), https://github.com/n-yamaguchi-0729/NYLL at commit
     21896ca9a10770a5ae31421357b003e76d06c965, in HodgeLean/Ported/NYLL (modified);
     its own NOTICE file, HodgeLean/Ported/NYLL/NOTICE, lists further third-party notices
@@ -58,8 +59,8 @@ in licenses/<project>/:
     sphere-six-complex, and no commit
   - HodgeConjecture, https://github.com/Paul-Lez/HodgeConjecture at upstream commit
     2ead713179628a3c738197d5996f51c8a9c886ac, in HodgeConjecture and Other (modified:
-    33 files were changed and one was added, to build with Lean v4.36.0;
-    licenses/HodgeConjecture/CHANGES.txt lists them). See HodgeConjecture/LICENSE and its
+    33 files were changed and one was added, to build with Lean v4.36.0; each of them
+    says so in its first line, and licenses/HodgeConjecture/CHANGES.txt lists them). See HodgeConjecture/LICENSE and its
     own NOTICE file, licenses/HodgeConjecture/NOTICE
 
 Some files outside those directories also contain modified code from

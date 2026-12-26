@@ -1,4 +1,4 @@
-module
+/- CONTAINS MODIFIED CODE FOR g34-lean (2026), changed by Benjamin Severn. Source: https://github.com/n-yamaguchi-0729/NYLL at commit 21896ca9a10770a5ae31421357b003e76d06c965; file Nyll/SchemeTheory/Cohomology/Cech/FiniteFreeTensorVanishing.lean; definitions and proofs adapted from the tensor product with a free sheaf to a finite biproduct. Original header: Copyright (c) 2026 Naganori Yamaguchi (https://github.com/n-yamaguchi-0729). All rights reserved. Released under Apache 2.0 license as described in the file LICENSE. Authors: Naganori Yamaguchi (assisted by OpenAI Codex). -/ module
 
 public import HodgeLean.Ported.NYLL.SchemeTheory.Cohomology.Cech.FiniteFreeTensorVanishing
 

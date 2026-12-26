@@ -1,6 +1,6 @@
 module
 
-/- Ported from Paul-Lez/HodgeConjecture @ 2ead713, Other/AlgebraicTopology/Singular/Excision/Field.lean. -/
+/- MODIFIED FOR g34-lean (2026) by Benjamin Severn. Original: https://github.com/Paul-Lez/HodgeConjecture at commit 2ead713179628a3c738197d5996f51c8a9c886ac; section marks changed. Ported from Paul-Lez/HodgeConjecture @ 2ead713, Other/AlgebraicTopology/Singular/Excision/Field.lean. -/
 /-
 Copyright 2026 The Formal Conjectures Authors.
 

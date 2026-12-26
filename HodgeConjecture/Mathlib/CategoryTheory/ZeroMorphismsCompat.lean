@@ -1,4 +1,4 @@
-module
+/- ADDED FOR g34-lean (2026) by Benjamin Severn. Not a file of https://github.com/Paul-Lez/HodgeConjecture at commit 2ead713179628a3c738197d5996f51c8a9c886ac; written to build that project with Lean v4.36.0. -/ module
 
 public import Mathlib.Algebra.Category.Grp.FilteredColimits
 public import Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt
