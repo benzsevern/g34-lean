@@ -2,10 +2,10 @@
 
 Contact: Benjamin Severn, benzsevern@gmail.com
 
-**Status: pre-release.** The full build from source and the axiom check at its end have finished, on GitHub Actions in
-this repository, over several runs of which each continued the one before (the last is run 51622867116,
-24 December 2026). A second pass of the compiled files through the same Lean kernel (replay) finished on
-25 December 2026 (run 51814936103); its result is under "Kernel replay". Version 1.0 has not been tagged yet.
+**Version 1.0** (29 December 2026), archived on Zenodo: doi:[10.5281/zenodo.25755864](https://doi.org/10.5281/zenodo.25755864).
+The full build from source, with the axiom check at its end, and the kernel replay both passed on GitHub Actions in this
+repository at commit `3cf0b86c5d` (full build run 51870368204; kernel replay run 51874570428). The v1.0 commit changes only
+this README and `CITATION.cff`.
 
 This repository contains a Lean 4 formalization of the main results of
 
@@ -76,7 +76,7 @@ HodgeConjecture module is compiled locally), runs `lake build`, and prints the a
 The largest modules need about 17 GB of memory to compile.
 
 `.github/workflows/full-build.yml` does the same on GitHub-hosted runners, in stages that pass the compiled files
-from one job to the next. It finished on 24 December 2026 (run 51622867116).
+from one job to the next. It finished on 24 December 2026 (run 51622867116), and again on the release sources on 26 December 2026 (run 51870368204).
 
 ## Kernel replay
 
@@ -111,12 +111,15 @@ deliberate forgery of the compiled files.
 
 The replay starts from the output of the full build.
 
-**Result: passed on 25 December 2026** (run 51814936103, commit `57fd3cbcd4`, 107 shards). The coverage step accounts for
-all 22,445 modules. 262,711 constants were sent to the kernel again and accepted, 226 were passed over as described above,
-and there were no duplicates. Together these are the 262,937 constants that the scan counts. The build archive has sha256
-`b073ac7ba1288a4b53e250fd7aab7007146fd29a0459da5304f5069aff30ae5c`.
+**Result: passed on the release sources** (run 51874570428, commit `3cf0b86c5d`, 26 December 2026, 107 shards, on the
+output of full build run 51870368204). The coverage step accounts for all 22,445 modules. 262,711 constants were sent to the
+kernel again and accepted, 226 were passed over as described above, and there were no duplicates. The build archive has
+sha256 `8a8fa92b634980d5b89fa1fcc0a4f23de4c3254605b48e3e512d911a28084d36`.
 
-Shard 107 was run twice. In the first attempt GitHub lost contact with the runner of that shard, no log was written, and the
+An earlier full replay at commit `57fd3cbcd4` (run 51814936103, 25 December 2026) gave the same counts; the commits between
+the two change comments, `NOTICE` and the build tooling. In that earlier run, shard 107 was run twice:
+
+In the first attempt GitHub lost contact with the runner of that shard, no log was written, and the
 coverage step refused the run because that log was missing. The failed jobs were then re-run once, at the same commit, on
 the same build archive and with the same list of shards. This repeated shard 107 and the coverage step only; the
 logs of the other 106 shards are those of the first attempt.
@@ -133,5 +136,5 @@ Apache License 2.0; see `LICENSE` and `NOTICE`. Ported trees keep their own lice
 If you use this formalization, cite the paper above and this repository (machine-readable metadata in
 `CITATION.cff`):
 
-> Benjamin Severn, *g34-lean: a Lean 4 formalization of the G34 paper*, pre-release, 2026.
-> https://github.com/benzsevern/g34-lean. Contact: Benjamin Severn, benzsevern@gmail.com.
+> Benjamin Severn, *g34-lean: a Lean 4 formalization of the G34 paper*, version 1.0, 2026.
+> doi:[10.5281/zenodo.25755864](https://doi.org/10.5281/zenodo.25755864); https://github.com/benzsevern/g34-lean (tag v1.0). Contact: Benjamin Severn, benzsevern@gmail.com.
